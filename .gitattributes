@@ -1,0 +1,37 @@
+# Окончания строк: репозиторий правят на Windows, а исполняют на Linux. Без этого файла они зависели бы от того, чей
+# чекаут, и скрипт с CRLF упал бы «bad interpreter: /bin/bash^M». Правила нужны и тебе: клиент кузни — ниже.
+
+# --- исполняемое: LF обязателен, иначе не запустится на Linux ---
+*.sh    text eol=lf
+*.py    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+# Обёртка Maven: mvnw — скрипт для bash, без расширения, поэтому правило по имени; с CRLF
+# Git Bash и Linux падают «bad interpreter: /bin/sh^M». mvnw.cmd — для cmd: CRLF, правило *.cmd ниже.
+mvnw    text eol=lf
+
+# --- исходники и документы: нормализуем в репозитории ---
+*.java  text
+*.xml   text
+*.md    text
+*.json  text
+*.conf  text eol=lf
+*.properties text
+
+# --- клиент Hammerhall: у каждой обёртки свои переносы ---
+# Обёртка для bash без расширения — правило *.sh её не ловит. С CRLF Git Bash
+# скажет «/usr/bin/env: 'bash\r'» и ни одно решение не уйдёт.
+hammerhall      text eol=lf
+cli/hammerhall  text eol=lf
+# cmd.exe с переносами LF теряет метки: «call :download» не находит :download,
+# когда метка попадает на границу его 512-байтного буфера.
+*.bat           text eol=crlf
+*.cmd           text eol=crlf
+
+# --- двоичное: не трогать никогда ---
+# Архивы: нормализация переносов испортила бы их молча.
+*.gz    binary
+*.jar   binary
+*.zip   binary
+*.png   binary
+*.jpg   binary

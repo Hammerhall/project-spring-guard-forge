@@ -1,0 +1,84 @@
+target/
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IntelliJ IDEA ###
+# Игнорируем всю папку .idea
+.idea/*
+
+# Но оставляем то, что хотим шарить с командой
+!.idea/inspectionProfiles/
+!.idea/codeStyles/
+!.idea/dictionaries/
+
+# Внутри оставленных папок явно разрешаем содержимое
+!.idea/inspectionProfiles/*.xml
+!.idea/codeStyles/*.xml
+*.iws
+*.iml
+*.ipr
+
+### Eclipse ###
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+
+### NetBeans ###
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+build/
+!**/src/main/**/build/
+!**/src/test/**/build/
+
+### VS Code ###
+.vscode/
+
+### Временные файлы сборки ###
+catalog-before.json
+
+### Hammerhall CLI ###
+# Клиент живёт внутри кузницы, и его рабочая папка — тоже. Закрыто точечно, а не вся .hammerhall/: файл forge
+# с именем кузницы приезжает вместе с репозиторием — по нему клиент знает, куда отправлять решение.
+
+# Токен доступа. Форки часто публичные — утечёт вместе с репозиторием.
+.hammerhall/config
+
+# Сам клиент: обёртка качает его с Releases при первом запуске.
+# Бинарник в истории git остаётся навсегда и раздувает клон с каждой версией.
+.hammerhall/*.jar
+.hammerhall/*.jar.part
+
+### Аварийные дампы JVM ###
+# Падение JVM оставляет в корне файл на десятки мегабайт.
+hs_err_pid*
+replay_pid*
+*.hprof
+
+### Логи ###
+*.log
+
+### Операционные системы ###
+.DS_Store
+Thumbs.db
+desktop.ini
+
+### Данные ###
+# Наборов данных в кузнице нет: они качаются при первом запуске в ~/.hammerhall/data/. В ресурсах —
+# только паспорта src/main/resources/data/<версия>.files. Копия набора, однажды закоммиченная, осталась бы
+# в истории git навсегда.
+*.tsv.gz
+*.jsonl
+*-data-v*.tar
+
+# Python: кеш байткода.
+__pycache__/
+
+# JDK проекта для IntelliJ — едет ученику (prepare-open.sh)
+!.idea/misc.xml
